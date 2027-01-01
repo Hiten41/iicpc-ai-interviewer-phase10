@@ -1,0 +1,70 @@
+{
+  "version_url": "https://www.kaggle.com/code/hitenarora/iicpc-ai-interviewer-phase-10-final?scriptVersionId=391393379",
+  "elapsed_seconds": 1456.0,
+  "run_date": "2027-01-01",
+  "notebook_sha256": "41a7b16cb1f27c8b38d677c18359faf206bb395a14b9a1d88cfc9be99106b30f",
+  "input_candidate": "candidate_01",
+  "interview_mode": "copilot",
+  "validation": {
+    "valid": true,
+    "exit_code": 0,
+    "problems": [],
+    "warnings": []
+  },
+  "latency": {
+    "start_seconds": 23.278435,
+    "methods": {
+      "start": {
+        "count": 1,
+        "mean_seconds": 23.278435,
+        "max_seconds": 23.278435
+      },
+      "suggest": {
+        "count": 3,
+        "mean_seconds": 0.000479,
+        "max_seconds": 0.00087
+      },
+      "asked": {
+        "count": 3,
+        "mean_seconds": 0.000423,
+        "max_seconds": 0.000783
+      },
+      "record": {
+        "count": 3,
+        "mean_seconds": 2.849419,
+        "max_seconds": 4.592676
+      },
+      "notes": {
+        "count": 3,
+        "mean_seconds": 0.000241,
+        "max_seconds": 0.000276
+      },
+      "report": {
+        "count": 1,
+        "mean_seconds": 0.001082,
+        "max_seconds": 0.001082
+      }
+    },
+    "limits": {
+      "start_seconds": 600,
+      "other_seconds": 20
+    },
+    "violations": []
+  },
+  "method_counts": {
+    "start": 1,
+    "suggest": 3,
+    "asked": 3,
+    "record": 3,
+    "notes": 3,
+    "report": 1
+  },
+  "public_output_sha256": "f01e61bfc37019d4bf9b9317edce7ac7504d15d7b746d3ceed02b5e2f8ecf03d",
+  "matches_prepared_demo": true,
+  "output_hashes": {
+    "validation": "a9159a24536bdcdbebcd1ed28472258f271bc4a1ddbe2c000b7123d2ff2d6380",
+    "latency": "c70372dce2e3d988fca0da01075f797b6a060f5775bfffd356106eae5d90faa1",
+    "transcript": "6a0e914275f8de68657e4130231cfe00e1eeae47d03f141195502622e157e3f1",
+    "report": "74b6fb7f28e11fecb46dedfc0417c367aa4e2b89c2a15093ba967915efe96d70"
+  }
+}

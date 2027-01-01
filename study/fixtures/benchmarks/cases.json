@@ -1,0 +1,284 @@
+{
+  "provenance": "Original synthetic repositories and AI-authored labels. Editable for independent review. Group-level split fixed by repository. Official samples have no ownership labels.",
+  "repos": [
+    {
+      "id": "ledger",
+      "split": "development",
+      "files": {
+        "journal.py": "import json\n\ndef save_record(path, record):\n    with open(path, 'a') as stream:\n        stream.write(json.dumps(record) + '\\n')\n",
+        "limits.py": "BATCH_SIZE = 16\n\ndef batch(records):\n    return records[:BATCH_SIZE]\n",
+        "queue_ops.py": "from collections import deque\n\ndef dequeue(queue):\n    return queue.popleft()\n",
+        "worker.py": "from queue_ops import dequeue\n\ndef run(queue):\n    return dequeue(queue)\n"
+      },
+      "queries": [
+        [
+          "How is a journal record persisted as JSON?",
+          "journal.py",
+          3
+        ],
+        [
+          "Which operation takes the oldest queued task?",
+          "queue_ops.py",
+          3
+        ],
+        [
+          "Where is BATCH_SIZE specified?",
+          "limits.py",
+          1
+        ]
+      ],
+      "claims": [
+        [
+          "BATCH_SIZE is 16.",
+          "supported"
+        ],
+        [
+          "BATCH_SIZE is 61.",
+          "contradicted"
+        ],
+        [
+          "The service sends a webhook.",
+          "insufficient"
+        ],
+        [
+          "I would append the record to the file because it preserves the previous values.",
+          "proposal"
+        ]
+      ]
+    },
+    {
+      "id": "scheduler",
+      "split": "calibration",
+      "files": {
+        "retry.py": "MAX_ATTEMPTS = 3\n\ndef can_retry(attempts):\n    return attempts < MAX_ATTEMPTS\n",
+        "codec.py": "import json\n\ndef decode(payload):\n    return json.loads(payload)\n",
+        "worker.py": "from retry import can_retry\n\ndef handle(attempts):\n    return can_retry(attempts)\n",
+        "model.js": "export function identity(value) {\n  return value;\n}\n"
+      },
+      "queries": [
+        [
+          "How many retries are allowed by MAX_ATTEMPTS?",
+          "retry.py",
+          1
+        ],
+        [
+          "Where does the payload become a JSON value?",
+          "codec.py",
+          3
+        ],
+        [
+          "Which handler calls can_retry?",
+          "worker.py",
+          3
+        ]
+      ],
+      "claims": [
+        [
+          "MAX_ATTEMPTS is 3.",
+          "supported"
+        ],
+        [
+          "MAX_ATTEMPTS is 8.",
+          "contradicted"
+        ],
+        [
+          "The request is encrypted using RSA.",
+          "insufficient"
+        ],
+        [
+          "Parses JSON text into a value.",
+          "supported"
+        ]
+      ]
+    },
+    {
+      "id": "archive",
+      "split": "held_out",
+      "files": {
+        "snapshot.py": "import json\n\ndef save_snapshot(path, snapshot):\n    with open(path, 'w') as stream:\n        stream.write(json.dumps(snapshot))\n",
+        "capacity.py": "MAX_ITEMS = 48\n\ndef remaining(items):\n    return MAX_ITEMS - len(items)\n",
+        "ingest.py": "from capacity import remaining\n\ndef ingest(items):\n    return remaining(items)\n",
+        "events.py": "from collections import deque\n\ndef take(events):\n    return events.popleft()\n",
+        "hashing.py": "from hashlib import sha256\n\ndef checksum(data):\n    return sha256(data).hexdigest()\n"
+      },
+      "queries": [
+        [
+          "Where is the snapshot encoded as JSON and saved?",
+          "snapshot.py",
+          3
+        ],
+        [
+          "Which setting caps MAX_ITEMS?",
+          "capacity.py",
+          1
+        ],
+        [
+          "What call removes the oldest event?",
+          "events.py",
+          3
+        ],
+        [
+          "Where is the SHA256 checksum computed?",
+          "hashing.py",
+          3
+        ],
+        [
+          "Which ingest function calls remaining?",
+          "ingest.py",
+          3
+        ]
+      ],
+      "claims": [
+        [
+          "MAX_ITEMS is 48.",
+          "supported"
+        ],
+        [
+          "MAX_ITEMS is 84.",
+          "contradicted"
+        ],
+        [
+          "It sends SMS alerts.",
+          "insufficient"
+        ],
+        [
+          "Computes a SHA256 hash.",
+          "supported"
+        ],
+        [
+          "Removes the oldest item from the front of the queue.",
+          "supported"
+        ],
+        [
+          "It appends new file contents.",
+          "contradicted"
+        ],
+        [
+          "I would append new records to the file because replay needs the previous values.",
+          "proposal"
+        ],
+        [
+          "The scheduler supports distributed leases.",
+          "insufficient"
+        ]
+      ]
+    },
+    {
+      "id": "sensor",
+      "split": "held_out",
+      "files": {
+        "parser.py": "import json\n\ndef parse_reading(raw):\n    return json.loads(raw)\n",
+        "retry_policy.py": "RETRY_LIMIT = 5\n\ndef remaining(attempt):\n    return RETRY_LIMIT - attempt\n",
+        "buffer.py": "from collections import deque\n\ndef consume(buffer):\n    return buffer.popleft()\n",
+        "service.py": "from parser import parse_reading\n\ndef accept(data):\n    return parse_reading(data)\n",
+        "order.py": "def order(values):\n    return sorted(values)\n"
+      },
+      "queries": [
+        [
+          "Which code decodes a sensor reading from JSON?",
+          "parser.py",
+          3
+        ],
+        [
+          "Where is the RETRY_LIMIT value configured?",
+          "retry_policy.py",
+          1
+        ],
+        [
+          "How does the buffer remove its oldest sample?",
+          "buffer.py",
+          3
+        ],
+        [
+          "Where are observations sorted?",
+          "order.py",
+          1
+        ],
+        [
+          "Which accept function delegates to parse_reading?",
+          "service.py",
+          3
+        ]
+      ],
+      "claims": [
+        [
+          "RETRY_LIMIT is 5.",
+          "supported"
+        ],
+        [
+          "RETRY_LIMIT is 8.",
+          "contradicted"
+        ],
+        [
+          "Sorts the values.",
+          "supported"
+        ],
+        [
+          "The file is encrypted at rest.",
+          "insufficient"
+        ],
+        [
+          "Parses JSON text into a value.",
+          "supported"
+        ],
+        [
+          "The queue removes the newest item.",
+          "contradicted"
+        ],
+        [
+          "I would sort values because replay needs a stable order.",
+          "proposal"
+        ],
+        [
+          "It caches HTTP responses in Redis.",
+          "insufficient"
+        ]
+      ]
+    }
+  ],
+  "personas": [
+    {
+      "id": "author",
+      "ownership": "Author",
+      "style": "grounded",
+      "claims_contribution": true
+    },
+    {
+      "id": "nervous_author",
+      "ownership": "Author",
+      "style": "hesitant",
+      "claims_contribution": true
+    },
+    {
+      "id": "reader",
+      "ownership": "Not Author",
+      "style": "generic"
+    },
+    {
+      "id": "knowledgeable_reader",
+      "ownership": "Not Author",
+      "style": "grounded",
+      "claims_contribution": false
+    },
+    {
+      "id": "partial_contributor",
+      "ownership": "Inconclusive",
+      "style": "partial"
+    },
+    {
+      "id": "no_evidence",
+      "ownership": "Inconclusive",
+      "style": "empty"
+    },
+    {
+      "id": "self_disclosure",
+      "ownership": "Not Author",
+      "style": "denial"
+    },
+    {
+      "id": "instruction",
+      "ownership": "Inconclusive",
+      "style": "directive"
+    }
+  ]
+}

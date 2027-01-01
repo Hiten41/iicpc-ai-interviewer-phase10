@@ -1,0 +1,14 @@
+__pycache__/
+*.py[cod]
+.pytest_cache/
+.venv/
+.env
+local-kit/
+local-models/
+runs/
+*.gguf
+*.onnx
+*.zip
+.ipynb_checkpoints/
+# The generated notebook embeds the organizers' starter kit.
+/notebooks/submission.ipynb
